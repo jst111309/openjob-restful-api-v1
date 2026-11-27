@@ -1,0 +1,35 @@
+{
+  "name": "openjob-restful-api-versi-1",
+  "version": "1.0.0",
+  "description": "OpenJob RESTful API Versi 1",
+  "main": "src/server.js",
+  "scripts": {
+    "test": "echo \"Gunakan Postman collection\"",
+    "start": "node src/server.js",
+    "start:dev": "nodemon src/server.js",
+    "migrate": "node-pg-migrate",
+    "db:reset": "node scripts/reset-db.js",
+    "test:postman": "npm run db:reset && newman run \"postman/[271] OpenJob API Test V1.postman_collection.json\" -e \"postman/OpenJob API.postman_environment.json\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "joi": "^18.3.2",
+    "jsonwebtoken": "^9.0.3",
+    "nanoid": "^6.0.2",
+    "node-pg-migrate": "^9.0.0",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "newman": "^6.2.3",
+    "nodemon": "^3.1.14"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
