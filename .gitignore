@@ -1,2 +1,4 @@
 node_modules/
 .env
+openjob-api/uploads/*
+!openjob-api/uploads/.gitkeep

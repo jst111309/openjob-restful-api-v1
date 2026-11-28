@@ -1,35 +1,16 @@
-# OpenJob RESTful API Versi 1
+# OpenJob RESTful API Versi 2
 
-RESTful API untuk aplikasi rekrutmen internal, dibangun dengan Node.js, Express 5, PostgreSQL, Joi, dan JWT.
+Submission ini terdiri dari dua proyek Node.js yang dijalankan terpisah:
 
-## Menjalankan
+| Folder | Isi | Menjalankan |
+|---|---|---|
+| [`openjob-api/`](openjob-api) | RESTful API (Express): upload PDF, caching Redis, producer RabbitMQ | `npm run start:dev` |
+| [`openjob-consumer/`](openjob-consumer) | Consumer RabbitMQ: mengirim email notifikasi ke pemilik lowongan (Nodemailer) | `npm run start` |
 
-1. Salin `.env.example` menjadi `.env`, lalu isi kredensial PostgreSQL serta `ACCESS_TOKEN_KEY` dan `REFRESH_TOKEN_KEY`.
-2. Buat database: `createdb -U postgres openjob`
-3. Instal dependency: `npm install`
-4. Jalankan migration: `npm run migrate up`
-5. Jalankan server: `npm run start:dev`
-6. (Opsional) Jalankan pengujian Postman di terminal lain: `npm run test:postman`
+## Langkah singkat
 
-## Struktur
+1. Di masing-masing folder: salin `.env.example` menjadi `.env` lalu isi kredensialnya, kemudian `npm install`.
+2. `openjob-api`: `npm run migrate up`, lalu `npm run start:dev`.
+3. `openjob-consumer` (terminal lain): `npm run start`.
 
-```
-migrations/          node-pg-migrate (nama file bertimestamp)
-src/
-  config/db.js       pool PostgreSQL (membaca PG* dari .env)
-  controllers/       handler HTTP
-  services/          query database
-  routes/index.js    definisi endpoint
-  middlewares/       auth (JWT), validate (Joi), errorHandler
-  validators/        schema Joi
-  exceptions/        ClientError, InvariantError, AuthenticationError, NotFoundError
-  utils/             token manager, id generator
-ERD-OpenJob-versi-1.png
-```
-
-## Catatan
-
-- Access token berlaku 3 jam (`ACCESS_TOKEN_AGE=10800`), payload berisi `id` user.
-- Refresh token diverifikasi dengan signature dan harus terdaftar di tabel `authentications`.
-- Unique constraint: `users.email` dan `bookmarks(user_id, job_id)`.
-- Pencarian job: `GET /jobs?title=...&company-name=...` (case-insensitive).
+Detail ada di README masing-masing folder.
