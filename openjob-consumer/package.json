@@ -1,0 +1,26 @@
+{
+  "name": "openjob-consumer",
+  "version": "1.0.0",
+  "description": "Consumer RabbitMQ OpenJob: mengirim email notifikasi lamaran baru",
+  "main": "src/consumer.js",
+  "scripts": {
+    "start": "node src/consumer.js",
+    "start:dev": "nodemon src/consumer.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "amqplib": "^2.4.2",
+    "dotenv": "^18.0.10",
+    "nodemailer": "^10.6.1",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
