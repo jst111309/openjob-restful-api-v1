@@ -1,7 +1,7 @@
 {
-  "name": "openjob-restful-api-versi-1",
+  "name": "openjob-api",
   "version": "1.0.0",
-  "description": "OpenJob RESTful API Versi 1",
+  "description": "OpenJob RESTful API Versi 2",
   "main": "src/server.js",
   "scripts": {
     "test": "echo \"Gunakan Postman collection\"",
@@ -9,21 +9,24 @@
     "start:dev": "nodemon src/server.js",
     "migrate": "node-pg-migrate",
     "db:reset": "node scripts/reset-db.js",
-    "test:postman": "npm run db:reset && newman run \"postman/[271] OpenJob API Test V1.postman_collection.json\" -e \"postman/OpenJob API.postman_environment.json\""
+    "test:postman": "npm run db:reset && newman run \"postman/[271] OpenJob API Test V2.postman_collection.json\" -e \"postman/OpenJob API.postman_environment.json\" --folder \"[Mandatory] Users\" --folder Companies --folder Categories --folder Jobs --folder Applications --folder Bookmarks --folder Authentications --folder \"[Opsional] Profile\" --folder \"[Mandatory] Cache\" --folder \"[RabbitMQ] Feature Test\""
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "module",
   "dependencies": {
+    "amqplib": "^2.4.2",
     "bcryptjs": "^3.0.3",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "joi": "^18.3.2",
     "jsonwebtoken": "^9.0.3",
+    "multer": "^2.5.0",
     "nanoid": "^6.0.2",
     "node-pg-migrate": "^9.0.0",
-    "pg": "^8.23.1"
+    "pg": "^8.23.1",
+    "redis": "^6.4.0"
   },
   "devDependencies": {
     "newman": "^6.2.3",
